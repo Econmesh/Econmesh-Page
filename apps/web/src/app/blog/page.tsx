@@ -47,25 +47,27 @@ export default async function BlogIndexPage() {
 				]}
 			/>
 			<SiteHeader />
-			<main id="main-content" className="bg-econ-cream min-h-[70vh]">
-				<section className="border-b border-econ-green/10 bg-white">
+			<main id="main-content" className="min-h-[70vh] bg-econ-cream">
+				<section className="border-econ-green/10 border-b bg-white">
 					<div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
 						<p className="mb-2 font-display font-semibold text-econ-green text-sm uppercase tracking-widest">
 							Conteúdo
 						</p>
-						<h1 className="font-display font-extrabold text-3xl text-econ-dark tracking-wide uppercase sm:text-4xl">
+						<h1 className="font-display font-extrabold text-3xl text-econ-dark uppercase tracking-wide sm:text-4xl">
 							Blog ECONMESH
 						</h1>
 						<p className="mt-3 max-w-2xl text-econ-dark/80 leading-relaxed">
-							Ideias, análises e novidades sobre economia circular e infraestrutura
-							digital para a indústria.
+							Ideias, análises e novidades sobre economia circular e
+							infraestrutura digital para a indústria.
 						</p>
 					</div>
 				</section>
 
 				<section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 					{data.items.length === 0 ? (
-						<p className="text-econ-dark/70">Nenhum artigo publicado no momento.</p>
+						<p className="text-econ-dark/70">
+							Nenhum artigo publicado no momento.
+						</p>
 					) : (
 						<ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 							{data.items.map((post) => {
@@ -73,8 +75,11 @@ export default async function BlogIndexPage() {
 									post.published_at ?? post.publish_at,
 								);
 								return (
-									<li key={post.id}>
-										<article className="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-lg transition-transform hover:-translate-y-0.5">
+									<li key={post.id} className="h-full">
+										<Link
+											href={`/blog/${post.slug}`}
+											className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-lg transition-transform hover:-translate-y-0.5"
+										>
 											{post.cover_image?.public_url ? (
 												<div className="relative aspect-[16/10] bg-econ-dark/5">
 													<Image
@@ -86,41 +91,31 @@ export default async function BlogIndexPage() {
 														unoptimized
 													/>
 												</div>
-											) : (
-												<div className="aspect-[16/10] bg-gradient-to-br from-econ-green/20 to-econ-dark/10" />
-											)}
+											) : null}
 											<div className="flex flex-1 flex-col gap-3 p-5">
 												{dateLabel ? (
 													<time
-														dateTime={post.published_at ?? post.publish_at ?? undefined}
-														className="text-econ-green text-xs font-semibold uppercase tracking-wide"
+														dateTime={
+															post.published_at ?? post.publish_at ?? undefined
+														}
+														className="font-semibold text-econ-green text-xs uppercase tracking-wide"
 													>
 														{dateLabel}
 													</time>
 												) : null}
-												<h2 className="font-display font-bold text-econ-dark text-lg leading-snug">
-													<Link
-														href={`/blog/${post.slug}`}
-														className="hover:text-econ-green"
-													>
-														{post.title}
-													</Link>
+												<h2 className="font-bold font-display text-econ-dark text-lg leading-snug group-hover:text-econ-green">
+													{post.title}
 												</h2>
 												{post.excerpt ? (
-													<p className="line-clamp-3 text-sm text-econ-dark/75 leading-relaxed">
+													<p className="line-clamp-3 text-econ-dark/75 text-sm leading-relaxed">
 														{post.excerpt}
 													</p>
 												) : null}
-												<div className="mt-auto pt-2">
-													<Link
-														href={`/blog/${post.slug}`}
-														className="font-display font-semibold text-econ-orange text-sm tracking-wide hover:underline"
-													>
-														Ler artigo →
-													</Link>
-												</div>
+												<span className="mt-auto pt-2 font-display font-semibold text-econ-orange text-sm tracking-wide group-hover:underline">
+													Ler artigo →
+												</span>
 											</div>
-										</article>
+										</Link>
 									</li>
 								);
 							})}
