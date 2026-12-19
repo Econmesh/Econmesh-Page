@@ -1,5 +1,6 @@
 import { Leaf, ShieldCheck, Sparkles, Users } from "lucide-react";
 
+import { Reveal } from "@/components/motion/reveal";
 import { strategy } from "@/lib/site-config";
 
 const valueIconMap = {
@@ -16,31 +17,37 @@ export function StrategySection() {
 			aria-labelledby="estrategia-heading"
 		>
 			<div className="mx-auto max-w-7xl">
-				<h2
-					id="estrategia-heading"
-					className="text-center font-display font-extrabold text-econ-dark text-2xl uppercase tracking-wide sm:text-3xl"
-				>
-					{strategy.heading}
-				</h2>
+				<Reveal>
+					<h2
+						id="estrategia-heading"
+						className="text-center font-display font-extrabold text-2xl text-econ-dark uppercase tracking-wide sm:text-3xl"
+					>
+						{strategy.heading}
+					</h2>
+				</Reveal>
 
 				<div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
-					<article className="rounded-xl border-econ-green/10 border-t-4 border-t-econ-green bg-white p-6 shadow-lg sm:p-8">
-						<h3 className="font-display font-bold text-econ-green text-sm uppercase tracking-wide sm:text-base">
-							{strategy.mission.title}
-						</h3>
-						<p className="mt-4 text-econ-dark/85 text-base leading-relaxed">
-							{strategy.mission.description}
-						</p>
-					</article>
+					<Reveal>
+						<article className="h-full rounded-2xl border-econ-green/10 border-t-4 border-t-econ-green bg-white p-6 shadow-lg sm:p-8">
+							<h3 className="font-bold font-display text-econ-green text-sm uppercase tracking-wide sm:text-base">
+								{strategy.mission.title}
+							</h3>
+							<p className="mt-4 text-base text-econ-dark/85 leading-relaxed">
+								{strategy.mission.description}
+							</p>
+						</article>
+					</Reveal>
 
-					<article className="rounded-xl border-econ-green/10 border-t-4 border-t-econ-orange bg-white p-6 shadow-lg sm:p-8">
-						<h3 className="font-display font-bold text-econ-green text-sm uppercase tracking-wide sm:text-base">
-							{strategy.vision.title}
-						</h3>
-						<p className="mt-4 text-econ-dark/85 text-base leading-relaxed">
-							{strategy.vision.description}
-						</p>
-					</article>
+					<Reveal delay={1}>
+						<article className="h-full rounded-2xl border-econ-green/10 border-t-4 border-t-econ-orange bg-white p-6 shadow-lg sm:p-8">
+							<h3 className="font-bold font-display text-econ-green text-sm uppercase tracking-wide sm:text-base">
+								{strategy.vision.title}
+							</h3>
+							<p className="mt-4 text-base text-econ-dark/85 leading-relaxed">
+								{strategy.vision.description}
+							</p>
+						</article>
+					</Reveal>
 				</div>
 
 				<h3
@@ -58,23 +65,25 @@ export function StrategySection() {
 						const Icon = valueIconMap[value.icon];
 						return (
 							<li key={value.title}>
-								<article className="flex h-full flex-col items-center gap-4 rounded-xl bg-white px-5 py-8 text-center shadow-lg transition-shadow hover:shadow-xl">
-									<div className="flex size-14 items-center justify-center rounded-full border-2 border-dashed border-econ-green/50">
-										<Icon
-											className="size-7 text-econ-green"
-											strokeWidth={1.75}
-											aria-hidden="true"
-										/>
-									</div>
-									<div className="space-y-2">
-										<h4 className="font-display font-bold text-econ-green text-sm uppercase leading-snug tracking-wide">
-											{value.title}
-										</h4>
-										<p className="text-econ-dark/80 text-sm leading-relaxed">
-											{value.description}
-										</p>
-									</div>
-								</article>
+								<Reveal>
+									<article className="flex h-full flex-col items-center gap-4 rounded-2xl bg-white px-5 py-8 text-center shadow-lg transition-shadow hover:shadow-xl">
+										<div className="flex size-14 items-center justify-center rounded-full border-2 border-econ-green/50 border-dashed">
+											<Icon
+												className="size-7 text-econ-green"
+												strokeWidth={1.75}
+												aria-hidden="true"
+											/>
+										</div>
+										<div className="space-y-2">
+											<h4 className="font-bold font-display text-econ-green text-sm uppercase leading-snug tracking-wide">
+												{value.title}
+											</h4>
+											<p className="text-econ-dark/80 text-sm leading-relaxed">
+												{value.description}
+											</p>
+										</div>
+									</article>
+								</Reveal>
 							</li>
 						);
 					})}
