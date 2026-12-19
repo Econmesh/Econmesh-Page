@@ -8,6 +8,7 @@ export const siteConfig = {
 	url: env.NEXT_PUBLIC_SITE_URL ?? "https://econmesh.com.br",
 	accessUrl: env.NEXT_PUBLIC_ACCESS_APP_URL ?? "#contato",
 	api: env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000",
+	dmcPath: "/dmc",
 	contact: {
 		email: "simbioseindustrial@econmesh.com.br",
 		phone: "(81) 99623-8779",
@@ -33,6 +34,7 @@ export type NavLink = { href: string; label: string };
 
 export const baseNavLinks: NavLink[] = [
 	{ href: "/#home", label: "HOME" },
+	{ href: "/dmc", label: "DMC" },
 	{ href: "/#solucoes", label: "SOLUÇÕES" },
 	{ href: "/#sobre", label: "SOBRE" },
 	{ href: "/#contato", label: "CONTATO" },
@@ -46,32 +48,111 @@ export function getNavLinks(showBlog: boolean): NavLink[] {
 	return [...baseNavLinks, { href: "/blog", label: "BLOG" }];
 }
 
+export const heroLegacy = {
+	title: "Economia circular",
+	subtitle: "Eficiência do Futuro é Circular!",
+	description: siteConfig.description,
+} as const;
+
+export const hero = {
+	eyebrow: "A economia do futuro é circular",
+	headline: "Descubra o nível de maturidade circular da sua empresa.",
+	description:
+		"Identifique oportunidades, avalie seus indicadores e descubra como sua empresa pode evoluir na economia circular com o Diagnóstico de Maturidade Circular da Econmesh.",
+	primaryCta: "Faça seu Diagnóstico de Maturidade Circular (DMC) Gratuito",
+	secondaryCta: "Conhecer a Plataforma",
+	trust: ["Gratuito", "Score DMC e relatório", "Conduzido com especialista"],
+} as const;
+
+export const journey = {
+	heading: "Do diagnóstico à oportunidade real",
+	subheading:
+		"O DMC é o primeiro passo no ecossistema Econmesh. A partir dele, a empresa enxerga o próprio potencial e avança para conexões, operações e impacto circular.",
+	steps: [
+		{
+			id: "diagnosticar",
+			title: "Diagnosticar",
+			description:
+				"Avalie a maturidade circular da empresa e receba o Score DMC com uma leitura estratégica dos seus indicadores.",
+		},
+		{
+			id: "identificar",
+			title: "Identificar oportunidades",
+			description:
+				"Enxergue fluxos de materiais, riscos de conformidade e potenciais de simbiose que hoje passam despercebidos.",
+		},
+		{
+			id: "conectar",
+			title: "Conectar soluções",
+			description:
+				"Leve os resultados para a plataforma Econmesh e conecte geradores e receptores com inteligência de dados.",
+		},
+		{
+			id: "impulsionar",
+			title: "Impulsionar a economia circular",
+			description:
+				"Transforme o diagnóstico em operação, conformidade ESG e novas oportunidades de negócio.",
+		},
+	],
+} as const;
+
+export const dmcLanding = {
+	eyebrow: "Diagnóstico de Maturidade Circular",
+	title: "Comece pela leitura estratégica da sua circularidade.",
+	description:
+		"O DMC é gratuito e conduzido com um especialista Econmesh. Você compartilha as informações da empresa, realiza o diagnóstico e recebe o Score DMC com oportunidades concretas de evolução.",
+	benefitsHeading: "O que o diagnóstico entrega",
+	benefits: [
+		{
+			title: "Score DMC",
+			description:
+				"Uma pontuação clara do nível de maturidade circular, com leitura dos eixos avaliados.",
+		},
+		{
+			title: "Relatório estratégico",
+			description:
+				"Indicadores, achados e recomendações para orientar decisões técnicas e comerciais.",
+		},
+		{
+			title: "Oportunidades reais",
+			description:
+				"Visibilidade sobre resíduos, subprodutos e conexões que podem gerar valor e conformidade.",
+		},
+		{
+			title: "Porta de entrada da plataforma",
+			description:
+				"O diagnóstico conecta a empresa ao ecossistema Econmesh para transformar insight em operação.",
+		},
+	],
+	resultsHeading: "Resultados que a empresa passa a enxergar",
+	results: [
+		"Nível de maturidade circular e Score DMC",
+		"Leitura das dimensões estratégicas do negócio",
+		"Oportunidades de simbiose, eficiência e conformidade ESG",
+		"Caminho para conectar soluções na plataforma Econmesh",
+	],
+	formHeading: "Solicite o seu DMC gratuito",
+	formDescription:
+		"Preencha os dados da empresa. Nossa equipe entra em contato para iniciar o diagnóstico com um especialista e conduzir a entrega do Score DMC.",
+	formSubmit: "Quero meu Diagnóstico DMC gratuito",
+	successTitle: "Solicitação recebida",
+	successDescription:
+		"Recebemos seus dados. A equipe Econmesh entrará em contato para iniciar o Diagnóstico de Maturidade Circular e orientar os próximos passos.",
+} as const;
+
+export const closingCta = {
+	heading: "O primeiro passo da sua transição circular começa no DMC.",
+	description:
+		"Faça o Diagnóstico de Maturidade Circular gratuito, receba o Score DMC e descubra como a Econmesh transforma esse resultado em oportunidades de negócio.",
+	primaryCta: "Faça seu Diagnóstico de Maturidade Circular (DMC) Gratuito",
+	secondaryCta: "Conhecer a Plataforma",
+} as const;
 
 export const solutions = {
 	heading: "Soluções da ECONMESH",
 	subheading:
-		"Infraestrutura digital, logística reversa e diagnóstico estratégico para acelerar a transição circular na indústria.",
+		"O DMC revela o ponto de partida. A plataforma e a MRI transformam esse diagnóstico em conexões, operação e impacto circular.",
 	items: [
-		{
-			id: "plataforma",
-			shortTitle: "ECONMESHCIRCULAR",
-			title: "Economia Circular",
-			icon: "zap" as const,
-			accent: "green" as const,
-			paragraphs: [
-				"Plataforma completa e integrada que atua como um ecossistema digital que mapeia, conecta e viabiliza fluxos de recursos (materiais, água, energia e serviços) entre diversas empresas, de forma inteligente e confiável.",
-				"Seu diferencial reside em oferecer uma infraestrutura digital estratégica projetada para converter a complexidade da simbiose industrial em operações ágeis e rastreáveis. Ao integrar tecnologias como inteligência artificial e blockchain, atua como um motor de inteligência que conecta geradores de resíduos a receptores de matéria-prima secundária de forma otimizada. Através do algoritmo de Score Match, a plataforma elimina a assimetria de informações, permitindo que subprodutos industriais sejam transacionados com base em sua viabilidade técnica e econômica real.",
-				"Estruturada para ser a ferramenta digital que vai apoiar as empresas no desafio da transição circular.",
-			],
-			modules: [
-				"Comercialização de Resíduos",
-				"Relação Simbiótica",
-				"Transações de Compartilhamento",
-			],
-			closing:
-				"A solução conecta empresas, reduz custos e apoia conformidade ESG com inteligência de dados. Seu modelo combina assinaturas, consultoria e serviços. A ECONMESH acelera a transição para uma economia circular real, prática e mensurável.",
-		},
-		
 		{
 			id: "dmc",
 			shortTitle: "Diagnóstico de Maturidade Circular",
@@ -96,6 +177,25 @@ export const solutions = {
 			],
 		},
 		{
+			id: "plataforma",
+			shortTitle: "ECONMESHCIRCULAR",
+			title: "Economia Circular",
+			icon: "zap" as const,
+			accent: "green" as const,
+			paragraphs: [
+				"Plataforma completa e integrada que atua como um ecossistema digital que mapeia, conecta e viabiliza fluxos de recursos (materiais, água, energia e serviços) entre diversas empresas, de forma inteligente e confiável.",
+				"Seu diferencial reside em oferecer uma infraestrutura digital estratégica projetada para converter a complexidade da simbiose industrial em operações ágeis e rastreáveis. Ao integrar tecnologias como inteligência artificial e blockchain, atua como um motor de inteligência que conecta geradores de resíduos a receptores de matéria-prima secundária de forma otimizada. Através do algoritmo de Score Match, a plataforma elimina a assimetria de informações, permitindo que subprodutos industriais sejam transacionados com base em sua viabilidade técnica e econômica real.",
+				"Estruturada para ser a ferramenta digital que vai apoiar as empresas no desafio da transição circular.",
+			],
+			modules: [
+				"Comercialização de Resíduos",
+				"Relação Simbiótica",
+				"Transações de Compartilhamento",
+			],
+			closing:
+				"A solução conecta empresas, reduz custos e apoia conformidade ESG com inteligência de dados. Seu modelo combina assinaturas, consultoria e serviços. A ECONMESH acelera a transição para uma economia circular real, prática e mensurável.",
+		},
+		{
 			id: "mri",
 			shortTitle: "MANUFATURA REVERSA ITINERANTE (MRI)",
 			title: "ECONMESH MRI",
@@ -111,9 +211,16 @@ export const solutions = {
 } as const;
 
 export const featureCards = solutions.items.map((solution) => ({
+	id: solution.id,
 	title: solution.shortTitle,
 	icon: solution.icon,
-	href: `#solucao-${solution.id}`,
+	href: solution.id === "dmc" ? "/dmc" : `/#solucao-${solution.id}`,
+	description:
+		solution.id === "dmc"
+			? "Avalie gratuitamente a maturidade circular da empresa e receba o Score DMC."
+			: solution.id === "plataforma"
+				? "Conecte fluxos de recursos entre empresas com inteligência de dados."
+				: "Leve o processamento até a fonte do resíduo e feche o ciclo com eficiência.",
 }));
 
 export const team = {
@@ -230,6 +337,7 @@ export const strategy = {
 
 export const baseFooterQuickLinks: NavLink[] = [
 	{ href: "/#home", label: "Home" },
+	{ href: "/dmc", label: "DMC" },
 	{ href: "/#solucoes", label: "Soluções" },
 	{ href: "/#sobre", label: "Sobre" },
 	{ href: "/#contato", label: "Contato" },
@@ -242,4 +350,3 @@ export function getFooterQuickLinks(showBlog: boolean): NavLink[] {
 	if (!showBlog) return baseFooterQuickLinks;
 	return [...baseFooterQuickLinks, { href: "/blog", label: "Blog" }];
 }
-

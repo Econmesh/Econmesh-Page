@@ -1,4 +1,11 @@
-import { Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import {
+	Instagram,
+	Linkedin,
+	Mail,
+	MapPin,
+	Phone,
+	Youtube,
+} from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
@@ -17,7 +24,10 @@ export async function SiteFooter() {
 	const footerQuickLinks = getFooterQuickLinks(showBlog);
 
 	return (
-		<footer className="bg-econ-dark text-white" aria-labelledby="footer-heading">
+		<footer
+			className="bg-econ-dark text-white"
+			aria-labelledby="footer-heading"
+		>
 			<h2 id="footer-heading" className="sr-only">
 				Rodapé
 			</h2>
@@ -25,11 +35,19 @@ export async function SiteFooter() {
 				<div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
 					<div className="space-y-4">
 						<Logo href="/" className="[&_img]:brightness-0 [&_img]:invert" />
-						<p className="text-sm text-white/80 leading-relaxed">{siteConfig.tagline}</p>
+						<p className="text-sm text-white/80 leading-relaxed">
+							{siteConfig.tagline}
+						</p>
+						<Link
+							href={siteConfig.dmcPath}
+							className="inline-flex min-h-11 items-center rounded-full bg-econ-orange px-5 font-display font-semibold text-sm text-white tracking-wide transition-colors hover:bg-econ-orange/90"
+						>
+							Diagnóstico DMC gratuito
+						</Link>
 					</div>
 
 					<div>
-						<h3 className="mb-4 font-display font-bold text-sm uppercase tracking-wide">
+						<h3 className="mb-4 font-bold font-display text-sm uppercase tracking-wide">
 							Links rápidos
 						</h3>
 						<ul className="space-y-2">
@@ -47,7 +65,7 @@ export async function SiteFooter() {
 					</div>
 
 					<div id="contato">
-						<h3 className="mb-4 font-display font-bold text-sm uppercase tracking-wide">
+						<h3 className="mb-4 font-bold font-display text-sm uppercase tracking-wide">
 							Contato
 						</h3>
 						<ul className="space-y-3 text-sm text-white/80">
@@ -77,13 +95,14 @@ export async function SiteFooter() {
 					</div>
 
 					<div>
-						<h3 className="mb-4 font-display font-bold text-sm uppercase tracking-wide">
+						<h3 className="mb-4 font-bold font-display text-sm uppercase tracking-wide">
 							Redes sociais
 						</h3>
 						<ul className="flex gap-3">
 							{siteConfig.social.map((social) => {
 								const Icon =
-									socialIcons[social.label as keyof typeof socialIcons] ?? Linkedin;
+									socialIcons[social.label as keyof typeof socialIcons] ??
+									Linkedin;
 								return (
 									<li key={social.label}>
 										<a

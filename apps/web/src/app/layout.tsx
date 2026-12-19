@@ -14,10 +14,11 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
 	metadataBase: new URL(siteConfig.url),
 	title: {
-		default: "ECONMESH | Economia Circular",
+		default: "ECONMESH | Diagnóstico de Maturidade Circular",
 		template: "%s | ECONMESH",
 	},
-	description: siteConfig.description,
+	description:
+		"Descubra o nível de maturidade circular da sua empresa com o DMC gratuito da Econmesh e conecte oportunidades na plataforma de economia circular.",
 	keywords: [
 		"economia circular",
 		"cleantech",
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
 		"manufatura reversa",
 		"recursos energéticos",
 		"diagnóstico de circularidade",
+		"diagnóstico de maturidade circular",
+		"DMC",
 		"ECONMESH",
 	],
 	authors: [{ name: siteConfig.name }],
@@ -34,8 +37,9 @@ export const metadata: Metadata = {
 		locale: "pt_BR",
 		url: siteConfig.url,
 		siteName: siteConfig.name,
-		title: "ECONMESH | Economia Circular",
-		description: siteConfig.description,
+		title: "ECONMESH | Diagnóstico de Maturidade Circular",
+		description:
+			"Descubra o nível de maturidade circular da sua empresa com o DMC gratuito da Econmesh.",
 		images: [
 			{
 				url: "/images/background1.png",
@@ -47,8 +51,9 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "ECONMESH | Economia Circular",
-		description: siteConfig.description,
+		title: "ECONMESH | Diagnóstico de Maturidade Circular",
+		description:
+			"Descubra o nível de maturidade circular da sua empresa com o DMC gratuito da Econmesh.",
 		images: ["/images/background1.png"],
 	},
 	robots: {
